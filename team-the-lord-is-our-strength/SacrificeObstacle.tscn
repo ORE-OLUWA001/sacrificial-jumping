@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://bmnjqagfss7bk"]
+
+[ext_resource type="Script" uid="uid://d2umyul7h5n26" path="res://sacrifice_obstacle.gd" id="1_jnfn5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fgvaw"]
+size = Vector2(128, 300)
+
+[node name="SacrificeObstacle" type="StaticBody2D"]
+script = ExtResource("1_jnfn5")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_right = 128.0
+offset_bottom = 300.0
+color = Color(1, 0, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(63, 149)
+shape = SubResource("RectangleShape2D_fgvaw")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(251, 96)
+rect = Rect2(-352, -156, 323, 418)

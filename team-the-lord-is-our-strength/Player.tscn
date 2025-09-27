@@ -1,0 +1,54 @@
+[gd_scene load_steps=5 format=3 uid="uid://bc7mxeeh8kk18"]
+
+[ext_resource type="Script" uid="uid://dm4ibqqj3li0e" path="res://player.gd" id="1_kpjcp"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_xhfnw"]
+size = Vector2(100, 100)
+
+[sub_resource type="GDScript" id="GDScript_xhfnw"]
+script/source = "extends Sprite2D
+var textures: Array[Texture2D] = []
+var current_index := 0
+
+func _ready():
+	# Load your textures
+	textures = [
+		preload(\"res://images/Resources/Player/running/run1.png\"),
+		preload(\"res://images/Resources/Player/running/run2.png\"),
+		preload(\"res://images/Resources/Player/running/run3.png\"),
+		preload(\"res://images/Resources/Player/running/run4.png\"),
+		preload(\"res://images/Resources/Player/running/run5.png\"),
+		preload(\"res://images/Resources/Player/running/run6.png\")
+	]
+
+	# Start a timer
+	var timer = Timer.new()
+	timer.wait_time= 0.05  # 1 second
+	timer.autostart = true
+	timer.one_shot = false
+	timer.timeout.connect(_on_timer_timeout)
+	add_child(timer)
+
+func _on_timer_timeout():
+	current_index = (current_index + 1) % textures.size()
+	texture = textures[current_index]
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xhfnw"]
+size = Vector2(78, 71)
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_kpjcp")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(50, 50)
+scale = Vector2(0.7578125, 0.7104687)
+texture = SubResource("PlaceholderTexture2D_xhfnw")
+script = SubResource("GDScript_xhfnw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(50, 50)
+shape = SubResource("RectangleShape2D_xhfnw")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("")

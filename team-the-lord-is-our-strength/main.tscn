@@ -1,0 +1,202 @@
+[gd_scene load_steps=11 format=3 uid="uid://c16f8rt3726tx"]
+
+[ext_resource type="Script" uid="uid://b050xcwmt7k7r" path="res://ui.gd" id="1_h2yge"]
+[ext_resource type="Script" uid="uid://cx55ddsc66pdm" path="res://game_manager.gd" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://crwbyogoed6kr" path="res://camera_2d.gd" id="1_lquwl"]
+[ext_resource type="Script" uid="uid://c0infil3ll5gb" path="res://obstacle_spawner.gd" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://bc7mxeeh8kk18" path="res://Player.tscn" id="4_1bvp3"]
+
+[sub_resource type="GDScript" id="GDScript_lquwl"]
+script/source = "extends Node2D
+$BGMPlayer.play()
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7dm0k"]
+size = Vector2(9988, 300)
+
+[sub_resource type="InputEventKey" id="InputEventKey_lquwl"]
+shift_pressed = true
+
+[sub_resource type="Shortcut" id="Shortcut_7mycd"]
+events = [SubResource("InputEventKey_lquwl")]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lquwl"]
+size = Vector2(100, 100)
+
+[node name="Main" type="Node2D"]
+process_mode = 1
+script = SubResource("GDScript_lquwl")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position_smoothing_enabled = true
+script = ExtResource("1_lquwl")
+
+[node name="Ground" type="StaticBody2D" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="Ground"]
+offset_top = 500.0
+offset_right = 10000.0
+offset_bottom = 800.0
+color = Color(0.64705884, 0.16470589, 0.16470589, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+position = Vector2(5000, 650)
+shape = SubResource("RectangleShape2D_7dm0k")
+
+[node name="UI" type="CanvasLayer" parent="."]
+script = ExtResource("1_h2yge")
+
+[node name="GameplayUI" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="LivesLabel" type="Label" parent="UI/GameplayUI"]
+layout_mode = 0
+offset_left = 350.0
+offset_top = 30.0
+offset_right = 850.0
+offset_bottom = 150.0
+
+[node name="DistanceLabel" type="Label" parent="UI/GameplayUI"]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 30.0
+offset_right = 650.0
+offset_bottom = 150.0
+
+[node name="HighScoreLabel" type="Label" parent="UI/GameplayUI"]
+layout_mode = 0
+offset_left = 650.0
+offset_top = 30.0
+offset_right = 1050.0
+offset_bottom = 130.0
+
+[node name="PauseButton" type="Button" parent="UI/GameplayUI"]
+layout_mode = 0
+offset_left = 494.0
+offset_top = 18.0
+offset_right = 583.0
+offset_bottom = 49.0
+shortcut = SubResource("Shortcut_7mycd")
+text = "⏸ PAUSE "
+
+[node name="GameOverScreen" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Background" type="ColorRect" parent="UI/GameOverScreen"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 2000.0
+offset_top = 180.0
+offset_right = 2460.0
+offset_bottom = 330.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.8)
+
+[node name="Container" type="VBoxContainer" parent="UI/GameOverScreen"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 219.0
+offset_top = 24.0
+offset_right = 833.0
+offset_bottom = 209.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameOverTitle" type="Label" parent="UI/GameOverScreen/Container"]
+layout_mode = 2
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="FinalDistance" type="Label" parent="UI/GameOverScreen/Container"]
+layout_mode = 2
+text = "Distance: 0 yards"
+horizontal_alignment = 1
+
+[node name="NewHighScoreLabel" type="Label" parent="UI/GameOverScreen/Container"]
+layout_mode = 2
+text = "NEW HIGH SCORE!"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="UI/GameOverScreen/Container"]
+process_mode = 3
+layout_mode = 2
+text = "Play Again"
+
+[node name="PauseScreen" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PauseBackground" type="ColorRect" parent="UI/PauseScreen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 376.0
+offset_top = 56.0
+offset_right = 663.0
+offset_bottom = 114.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.70000005)
+
+[node name="PauseContainer" type="VBoxContainer" parent="UI/PauseScreen"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 355.0
+offset_top = 37.0
+offset_right = 679.0
+offset_bottom = 130.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PauseTitle" type="Label" parent="UI/PauseScreen/PauseContainer"]
+layout_mode = 2
+text = "GAME PAUSED"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="UI/PauseScreen/PauseContainer"]
+process_mode = 3
+layout_mode = 2
+text = "▶ RESUME"
+
+[node name="RestartButton" type="Button" parent="UI/PauseScreen/PauseContainer"]
+process_mode = 3
+layout_mode = 2
+text = "🔄 RESTART"
+
+[node name="GameManager" type="Node" parent="."]
+script = ExtResource("1_ig7tw")
+
+[node name="ObstacleSpawner" type="Node2D" parent="."]
+script = ExtResource("2_0xm2m")
+
+[node name="Player" parent="." instance=ExtResource("4_1bvp3")]
+position = Vector2(200, 300)
+
+[node name="Area2D" type="Area2D" parent="Player"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Area2D"]
+position = Vector2(-10, -3)
+shape = SubResource("RectangleShape2D_lquwl")
+
+[connection signal="body_entered" from="Player/Area2D" to="Player" method="_on_area_2d_body_entered"]
